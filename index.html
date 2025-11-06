@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pronote - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Écran de configuration pour la première visite -->
+    <div id="setup-screen" class="hidden">
+        <div class="setup-box">
+            <h2>Bienvenue</h2>
+            <p>Veuillez configurer votre profil pour continuer.</p>
+            <form id="setup-form">
+                <input type="text" id="firstName" placeholder="Prénom" required>
+                <input type="text" id="lastName" placeholder="Nom de famille" required>
+                <input type="text" id="className" placeholder="Classe (ex: 603 G1)" required>
+                <label for="profilePic">Photo de profil (optionnel)</label>
+                <input type="file" id="profilePic" accept="image/*">
+                <button type="submit">Enregistrer et Continuer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Conteneur principal de l'application -->
+    <div id="main-app" class="hidden">
+        <header class="header">
+            <div class="header-content">
+                <div class="user-info"><span id="header-username"></span></div>
+                <div class="page-title"><h1>Page d'accueil</h1></div>
+                <div class="header-icons"><i class="fas fa-home"></i><i class="fas fa-bars" id="menu-icon"></i></div>
+            </div>
+            <img src="" alt="Photo de profil" class="profile-pic" id="profile-pic-header">
+            <div class="header-curve"><svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg"><path d="M1440,89H0V0h1440V89z M0,63.5C120,42.5,240,21.5,360,28s240,41,360,45.5s240-23,360-32s240,0,360,0v47H0V63.5z" fill="#005B5B"></path></svg></div>
+        </header>
+
+        <nav class="side-nav" id="side-nav">
+            <div class="nav-profile">
+                <img src="" alt="Photo de profil" class="profile-pic-large" id="profile-pic-nav">
+                <div class="nav-user-info">
+                    <p class="nav-user-name" id="side-nav-username"></p>
+                    <p class="school-name" id="side-nav-class"></p>
+                </div>
+            </div>
+            <ul>
+                <li><a href="#schedule">Emploi du temps</a></li>
+                <li><a href="#homework">Cahier de textes</a></li>
+                <li><a href="#">Vie scolaire</a></li>
+                <li><a href="#grades">Notes</a></li>
+                <li><a href="#">Compétences</a></li>
+                <li><a href="#">Communication</a></li>
+                <li><a href="#">Mes données</a></li>
+            </ul>
+            <div class="logout-icon" id="logout-btn" title="Se déconnecter">
+                <i class="fas fa-power-off"></i>
+            </div>
+        </nav>
+        <div class="overlay" id="overlay"></div>
+
+        <main class="content">
+            <div class="card">
+                <section id="homework">
+                    <div class="section-header">
+                        <h2>Travail à faire</h2>
+                        <a href="#" class="btn-see-all">Tout voir <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="homework-group is-checked">
+                        <p class="homework-day">Pour aujourd'hui</p>
+                        <div class="homework-item" style="--subject-color: #c0392b;">
+                            <div class="subject-details">MATHÉMATIQUES<small class="homework-description">Finir le chapitre sur les intégrales.</small></div>
+                            <button class="btn-status">Fait</button>
+                        </div>
+                        <div class="task-finished"><label><input type="checkbox" checked><span>J'ai terminé</span></label></div>
+                    </div>
+                    <div class="homework-group">
+                        <p class="homework-day">Pour demain</p>
+                        <div class="homework-item" style="--subject-color: #8e44ad;">
+                            <div class="subject-details">IT-I2D<small class="homework-description">Rendre le schéma du circuit imprimé.</small></div>
+                            <button class="btn-status not-done">Non Fait</button>
+                        </div>
+                        <div class="task-finished"><label><input type="checkbox"><span>J'ai terminé</span></label></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="card">
+                <section id="schedule">
+                    <div class="section-header">
+                        <div class="date-selector">
+                            <button class="arrow-btn" id="prev-day-btn"><i class="fas fa-chevron-left"></i></button>
+                            <span id="current-date-display">Chargement...</span>
+                            <button class="arrow-btn" id="next-day-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="schedule-list" id="schedule-list"></div>
+                </section>
+            </div>
+
+            <div class="card">
+                <section id="grades">
+                    <div class="section-header">
+                        <h2>Dernières notes</h2>
+                        <a href="#" class="btn-see-all">Tout voir <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="grades-list">
+                        <div class="grade-item"><div><p class="subject">ESPAGNOL LV2</p><p class="date">Hier</p></div><div class="grade-box">5,50<span> /10</span></div></div>
+                        <div class="grade-item"><div><p class="subject">ANGLAIS LV1 > ENS TECHNO LV1</p><p class="date">le 2 nov.</p></div><div class="grade-box">13,00</div></div>
+                        <div class="grade-item"><div><p class="subject">MATHÉMATIQUES</p><p class="date">le 17 oct.</p></div><div class="grade-box">8,00<span> /10</span></div></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
